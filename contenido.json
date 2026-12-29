@@ -1,0 +1,345 @@
+{
+  "marca": {
+    "logo": "/fotos/logo.png",
+    "whatsapp": "573222206323",
+    "whatsapp_visible": "322 220 6323"
+  },
+  "portada": {
+    "titulo": "DESCUBRE EL CAÑÓN DEL CHICAMOCHA",
+    "destacado": "DESDE EL RÍO",
+    "subtitulo": "Rafting, pasadías y cañones en Santander, con transporte de ida y regreso en todas las rutas.",
+    "boton": "Quiero mi cupo",
+    "foto": "/fotos/canon.jpg"
+  },
+  "rutas": [
+    {
+      "visible": true,
+      "boton": "Rafting en el Chicamocha",
+      "titulo": "Una hora navegando entre rápidos",
+      "descripcion": "¿Buscas un plan diferente para tu fin de semana o tus vacaciones? Navega el río Chicamocha desde Pescadero hasta Jordán: corrientes, rápidos y paisajes extraordinarios. El recorrido y la exigencia se adaptan a tu grupo y a las condiciones del río, según el criterio técnico del guía.",
+      "incluye": "Incluye: transporte ida y regreso, equipo completo de rafting, registro fotográfico, póliza de asistencia, operador turístico local y guía con experiencia en navegación y rescate acuático.",
+      "nota": "Tarifa por persona con transporte de ida y regreso. No incluye almuerzo ni ningún otro tipo de alimentación; te recomendamos prever este gasto por tu cuenta.",
+      "precio": 280000,
+      "calculadora": true,
+      "minimo": 5,
+      "maximo": 12,
+      "anticipo": 50,
+      "fotos": [
+        "/fotos/balsa.jpg",
+        "/fotos/equipo.jpg"
+      ],
+      "pasos": [
+        {
+          "titulo": "1. Encuentro",
+          "texto": "Jueves, viernes, sábado, domingo y festivos. Papi Quiero Piña, 6:00 a. m. o 1:00 p. m."
+        },
+        {
+          "titulo": "2. Camino",
+          "texto": "Viaje hasta Pescadero en el Gran Cañón."
+        },
+        {
+          "titulo": "3. Al agua",
+          "texto": "Equipamiento y cerca de una hora de navegación de Pescadero a Jordán."
+        },
+        {
+          "titulo": "4. Regreso",
+          "texto": "Toda la experiencia toma de 3 a 4 horas."
+        }
+      ],
+      "retos": [],
+      "planes": [],
+      "mapa": {
+        "titulo": "Tu recorrido: Bucaramanga, Pescadero, Jordán",
+        "origen": "Papi Quiero Piña, Bucaramanga",
+        "parada": "",
+        "destino": "Pescadero, Santander, Colombia",
+        "puntos": [
+          {
+            "nombre": "Encuentro",
+            "lugar": "Papi Quiero Piña, Bucaramanga",
+            "texto": "Punto de encuentro. Salidas 6:00 a. m. o 1:00 p. m."
+          },
+          {
+            "nombre": "Pescadero",
+            "lugar": "Pescadero, Santander, Colombia",
+            "texto": "Equipamiento e inicio de la navegación."
+          },
+          {
+            "nombre": "Jordán",
+            "lugar": "Jordán, Santander, Colombia",
+            "texto": "Llegada navegando por el río Chicamocha."
+          }
+        ]
+      },
+      "boton_reserva": "Inscribirme al rafting",
+      "formulario": "https://forms.gle/9Lnx7B5gzjHG65BT8"
+    },
+    {
+      "visible": true,
+      "boton": "Pasadía en San Gil",
+      "titulo": "¿Cansado de la misma rutina? Vive la aventura en San Gil",
+      "descripcion": "Parque de aventura Adrenalina Total. Tú solo trae la actitud, nosotros nos encargamos del resto. Salidas jueves, viernes, sábado, domingo y festivos desde Papi Quiero Piña (Floridablanca). Los cupos se mueven rápido. ¿Con quién te vas a lanzar?",
+      "incluye": "Incluye: transporte de ida y regreso, actividades y equipos, almuerzo, póliza para cada participante e instructores especializados.",
+      "nota": "$230.000 por persona, con transporte de ida y regreso y almuerzo.",
+      "precio": 230000,
+      "calculadora": false,
+      "fotos": [
+        "/fotos/salto.jpg",
+        "/fotos/red.jpg",
+        "/fotos/escalera.jpg",
+        "/fotos/cascada.jpg"
+      ],
+      "pasos": [],
+      "retos": [
+        {
+          "nombre": "Caminata ecológica",
+          "texto": "Aire puro entre montaña rumbo a las cascadas El Salto del Ángel y La Milagrosa.",
+          "foto": "/fotos/caminata.jpg"
+        },
+        {
+          "nombre": "Torrentismo",
+          "texto": "Desciende por el agua de la cascada.",
+          "foto": "/fotos/torrentismo.jpg"
+        },
+        {
+          "nombre": "Rappel y canyoning",
+          "texto": "Rétate bajando con cuerdas entre rocas y agua.",
+          "foto": "/fotos/rappel.jpg"
+        },
+        {
+          "nombre": "Salto al vacío",
+          "texto": "El momento de lanzarte.",
+          "foto": "/fotos/salto.jpg"
+        },
+        {
+          "nombre": "Puente de madero",
+          "texto": "Cruza y mantén el equilibrio.",
+          "foto": "/fotos/puente.jpg"
+        },
+        {
+          "nombre": "Muro de escalada",
+          "texto": "Pon a prueba tu fuerza.",
+          "foto": "/fotos/muro.jpg"
+        }
+      ],
+      "planes": [],
+      "mapa": {
+        "titulo": "Tu recorrido hasta San Gil",
+        "origen": "Papi Quiero Piña, Floridablanca",
+        "parada": "",
+        "destino": "San Gil, Santander, Colombia",
+        "puntos": [
+          {
+            "nombre": "Encuentro",
+            "lugar": "Papi Quiero Piña, Floridablanca",
+            "texto": "Punto de encuentro."
+          },
+          {
+            "nombre": "San Gil",
+            "lugar": "San Gil, Santander, Colombia",
+            "texto": "Destino de la pasadía: parque Adrenalina Total."
+          }
+        ]
+      },
+      "boton_reserva": "Apartar mi lugar",
+      "formulario": ""
+    },
+    {
+      "visible": true,
+      "boton": "La Aguada",
+      "titulo": "La Aguada: cañones y naturaleza lejos del turismo masivo",
+      "descripcion": "Un municipio de la provincia de Vélez, al sur de Santander. Desde Bucaramanga el viaje es de cerca de 6 horas y 40 minutos, así que coordinamos contigo horarios y estadía antes de reservar.",
+      "incluye": "Todos los planes incluyen transporte de ida y regreso, guías locales certificados, equipos certificados, seguro de asistencia médica, acceso a la propiedad y registro fotográfico.",
+      "nota": "Precios por persona, sujetos a confirmación al reservar. Edad mínima: 10 años. Reserva previa. Actividades sujetas a las condiciones climáticas. No incluye hidratación ni gastos no especificados.",
+      "precio": 0,
+      "calculadora": false,
+      "fotos": [
+        "/fotos/ag-pueblo.jpg"
+      ],
+      "pasos": [],
+      "retos": [],
+      "planes": [
+        {
+          "nombre": "Cañón Alférez Real",
+          "duracion": "Pasadía · 5 horas de actividad",
+          "precio": 300000,
+          "texto": "Aguas cristalinas y grandes formaciones de roca, para compartir en familia o con amigos.",
+          "incluye": "Almuerzo típico (piquete aguadeño).",
+          "foto": "/fotos/ag-alferez.jpg"
+        },
+        {
+          "nombre": "Cañón de la Ropero",
+          "duracion": "Pasadía · 5 horas de actividad",
+          "precio": 300000,
+          "texto": "Senderismo entre montañas, toboganes naturales, saltos a pozos y pasajes encañonados.",
+          "incluye": "Almuerzo típico (piquete aguadeño).",
+          "foto": "/fotos/ag-ropero.jpg"
+        },
+        {
+          "nombre": "Laberinto del Chocho",
+          "duracion": "Pasadía · 5 horas de actividad",
+          "precio": 260000,
+          "texto": "Pasadizos naturales entre paredes de roca caliza cubiertas de vegetación.",
+          "incluye": "Alimentación según el plan; confírmala al reservar.",
+          "foto": "/fotos/ag-chocho.jpg"
+        },
+        {
+          "nombre": "Aventura de cañones",
+          "duracion": "2 días, 1 noche",
+          "precio": 610000,
+          "texto": "Cañón Alférez Real y Cañón de la Ropero.",
+          "incluye": "2 desayunos, 2 almuerzos, 1 cena, alojamiento y transporte interno.",
+          "foto": "/fotos/ag-dosdias.jpg"
+        },
+        {
+          "nombre": "La Magia",
+          "duracion": "3 días, 2 noches",
+          "precio": 790000,
+          "texto": "Los dos cañones y el Laberinto del Chocho.",
+          "incluye": "3 desayunos, 3 almuerzos, 2 cenas, alojamiento y transporte interno.",
+          "foto": "/fotos/ag-magia.jpg"
+        }
+      ],
+      "mapa": {
+        "titulo": "Cómo llegamos a La Aguada",
+        "origen": "Bucaramanga, Santander",
+        "parada": "Barbosa, Santander",
+        "destino": "Aguada, Santander, Colombia",
+        "puntos": [
+          {
+            "nombre": "Bucaramanga",
+            "lugar": "Bucaramanga, Santander",
+            "texto": "Inicio del viaje: cerca de 6 horas 40 minutos."
+          },
+          {
+            "nombre": "Barbosa",
+            "lugar": "Barbosa, Santander, Colombia",
+            "texto": "Paso por Barbosa."
+          },
+          {
+            "nombre": "La Aguada",
+            "lugar": "Aguada, Santander, Colombia",
+            "texto": "Cañones y laberinto de roca."
+          }
+        ]
+      },
+      "boton_reserva": "Reservar por WhatsApp",
+      "formulario": ""
+    },
+    {
+      "visible": false,
+      "boton": "Reserva Natural La Victoria",
+      "titulo": "Reserva Natural La Victoria",
+      "descripcion": "Caminata ecológica guiada. Consulta fechas y valor.",
+      "incluye": "",
+      "nota": "",
+      "precio": 0,
+      "calculadora": false,
+      "fotos": [],
+      "boton_reserva": "Consultar disponibilidad",
+      "formulario": ""
+    },
+    {
+      "visible": false,
+      "boton": "Laguna Encantada",
+      "titulo": "Laguna Encantada",
+      "descripcion": "Caminata ecológica guiada. Consulta fechas y valor.",
+      "incluye": "",
+      "nota": "",
+      "precio": 0,
+      "calculadora": false,
+      "fotos": [],
+      "boton_reserva": "Consultar disponibilidad",
+      "formulario": ""
+    },
+    {
+      "visible": false,
+      "boton": "Cascada El Ensueño",
+      "titulo": "Cascada El Ensueño",
+      "descripcion": "Caminata ecológica guiada. Consulta fechas y valor.",
+      "incluye": "",
+      "nota": "",
+      "precio": 0,
+      "calculadora": false,
+      "fotos": [],
+      "boton_reserva": "Consultar disponibilidad",
+      "formulario": ""
+    }
+  ],
+  "por_que": [
+    {
+      "titulo": "Transporte incluido",
+      "texto": "Ida y regreso en todas las rutas."
+    },
+    {
+      "titulo": "Respaldo",
+      "texto": "Pólizas o seguro de asistencia para los participantes."
+    },
+    {
+      "titulo": "Guías y operadores",
+      "texto": "Acompañamiento especializado en cada actividad."
+    },
+    {
+      "titulo": "Agencia con nombre propio",
+      "texto": "Relevos Colombia organiza tu experiencia de principio a fin."
+    }
+  ],
+  "como_reservar": [
+    {
+      "titulo": "1. Elige tu ruta",
+      "texto": "Rafting, pasadía en San Gil o La Aguada."
+    },
+    {
+      "titulo": "2. Escríbenos o inscríbete",
+      "texto": "Confirmamos fecha, horario y cupos."
+    },
+    {
+      "titulo": "3. Paga tu anticipo",
+      "texto": "Te indicamos el valor y el medio de pago."
+    },
+    {
+      "titulo": "4. Vive la aventura",
+      "texto": "Llega puntual al punto de encuentro."
+    }
+  ],
+  "que_llevar": [
+    {
+      "titulo": "En todas las rutas",
+      "texto": "Documento de identidad, muda de ropa, toalla y elementos personales."
+    },
+    {
+      "titulo": "En el agua",
+      "texto": "Ropa ligera de secado rápido y calzado cerrado que se pueda mojar."
+    },
+    {
+      "titulo": "En el parque y los cañones",
+      "texto": "Calzado con buen agarre, bloqueador solar y repelente."
+    }
+  ],
+  "preguntas": [
+    {
+      "titulo": "¿Cómo se programan las fechas del rafting?",
+      "texto": "Salidas jueves, viernes, sábado, domingo y festivos, por conformación de grupos: mínimo 5 y máximo 12. Consulta la fecha y el horario que prefieres."
+    },
+    {
+      "titulo": "¿Cómo reservo?",
+      "texto": "En rafting, con el 50 % de anticipo. El 50 % restante se paga máximo el día anterior a la salida. En las demás rutas te indicamos las condiciones al reservar."
+    },
+    {
+      "titulo": "¿Qué rutas incluyen alimentación?",
+      "texto": "La pasadía en San Gil incluye almuerzo. El rafting no incluye almuerzo ni alimentación. En La Aguada depende del plan elegido."
+    },
+    {
+      "titulo": "¿Los menores pueden participar?",
+      "texto": "En La Aguada la edad mínima es de 10 años. En rafting, los rápidos de nivel 4 o superior son solo para mayores de 18 años. Escríbenos antes de reservar."
+    }
+  ],
+  "pie": {
+    "lema": "RELEVOS COLOMBIA · Experiencias que conectan",
+    "razon": "Establecimiento de comercio de CUIDARTE SST S.A.S.",
+    "nit": "901864369-8",
+    "rnt": "300190",
+    "aviso_menores": "La explotación y el abuso sexual de niños, niñas y adolescentes son delitos sancionados conforme a la ley colombiana (Ley 679 de 2001).",
+    "aviso_datos": "Los datos que compartas por WhatsApp o por el formulario se usan para gestionar tu reserva, conforme a la Ley 1581 de 2012."
+  }
+}

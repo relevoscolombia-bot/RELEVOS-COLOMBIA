@@ -1,0 +1,261 @@
+media:
+  input: fotos
+  output: /fotos
+content:
+- name: pagina
+  label: Mi página
+  type: file
+  path: contenido.json
+  format: json
+  fields:
+  - name: marca
+    label: Logo y WhatsApp
+    type: object
+    fields:
+    - name: logo
+      label: Logo
+      type: image
+    - name: whatsapp
+      label: WhatsApp con 57, sin espacios
+      type: string
+    - name: whatsapp_visible
+      label: WhatsApp como se muestra
+      type: string
+  - name: portada
+    label: Portada
+    type: object
+    fields:
+    - name: titulo
+      label: Título
+      type: string
+    - name: destacado
+      label: Palabras destacadas
+      type: string
+    - name: subtitulo
+      label: Subtítulo
+      type: text
+    - name: boton
+      label: Botón
+      type: string
+    - name: foto
+      label: Foto
+      type: image
+  - name: rutas
+    label: Rutas y precios
+    type: object
+    fields:
+    - name: visible
+      label: Mostrar en la página
+      type: boolean
+    - name: boton
+      label: Nombre del botón
+      type: string
+    - name: titulo
+      label: Título
+      type: string
+    - name: descripcion
+      label: Descripción
+      type: text
+    - name: incluye
+      label: Qué incluye
+      type: text
+    - name: nota
+      label: Condiciones y nota de precio
+      type: text
+    - name: precio
+      label: Precio por persona (solo números; 0 = no mostrar)
+      type: number
+    - name: calculadora
+      label: Mostrar calculadora de grupo
+      type: boolean
+    - name: minimo
+      label: Mínimo de personas
+      type: number
+    - name: maximo
+      label: Máximo de personas
+      type: number
+    - name: anticipo
+      label: Anticipo (%)
+      type: number
+    - name: fotos
+      label: Fotos de la ruta
+      type: image
+      list: true
+    - name: pasos
+      label: Paso a paso del día
+      type: object
+      fields:
+      - name: titulo
+        label: Título
+        type: string
+      - name: texto
+        label: Texto
+        type: text
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{titulo}'
+    - name: retos
+      label: Retos o actividades
+      type: object
+      fields:
+      - name: nombre
+        label: Nombre
+        type: string
+      - name: texto
+        label: Descripción
+        type: text
+      - name: foto
+        label: Foto
+        type: image
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{nombre}'
+    - name: planes
+      label: Planes con precio propio
+      type: object
+      fields:
+      - name: nombre
+        label: Nombre
+        type: string
+      - name: duracion
+        label: Duración
+        type: string
+      - name: precio
+        label: Precio por persona
+        type: number
+      - name: texto
+        label: Descripción
+        type: text
+      - name: incluye
+        label: Incluye
+        type: text
+      - name: foto
+        label: Foto
+        type: image
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{nombre}'
+    - name: mapa
+      label: Mapa (dejar origen vacío para ocultarlo)
+      type: object
+      fields:
+      - name: titulo
+        label: Título
+        type: string
+      - name: origen
+        label: Sale desde
+        type: string
+      - name: parada
+        label: Parada intermedia
+        type: string
+      - name: destino
+        label: Destino
+        type: string
+      - name: puntos
+        label: Puntos
+        type: object
+        fields:
+        - name: nombre
+          label: Nombre
+          type: string
+        - name: lugar
+          label: Lugar en Google Maps
+          type: string
+        - name: texto
+          label: Texto
+          type: string
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{nombre}'
+    - name: boton_reserva
+      label: Texto del botón de reserva
+      type: string
+    - name: formulario
+      label: Enlace del formulario (vacío = WhatsApp)
+      type: string
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{boton}'
+  - name: por_que
+    label: Por qué viajar con nosotros
+    type: object
+    fields:
+    - name: titulo
+      label: Título
+      type: string
+    - name: texto
+      label: Texto
+      type: text
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{titulo}'
+  - name: como_reservar
+    label: Cómo reservar
+    type: object
+    fields:
+    - name: titulo
+      label: Título
+      type: string
+    - name: texto
+      label: Texto
+      type: text
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{titulo}'
+  - name: que_llevar
+    label: Qué llevar
+    type: object
+    fields:
+    - name: titulo
+      label: Título
+      type: string
+    - name: texto
+      label: Texto
+      type: text
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{titulo}'
+  - name: preguntas
+    label: Preguntas frecuentes
+    type: object
+    fields:
+    - name: titulo
+      label: Título
+      type: string
+    - name: texto
+      label: Texto
+      type: text
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{titulo}'
+  - name: pie
+    label: Pie de página
+    type: object
+    fields:
+    - name: lema
+      label: Lema
+      type: string
+    - name: razon
+      label: Razón social
+      type: string
+    - name: nit
+      label: NIT
+      type: string
+    - name: rnt
+      label: RNT
+      type: string
+    - name: aviso_menores
+      label: Aviso de protección a menores
+      type: text
+    - name: aviso_datos
+      label: Aviso de datos
+      type: text

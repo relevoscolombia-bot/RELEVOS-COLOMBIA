@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relevos Colombia | Turismo de aventura en Santander</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;500;700&display=swap">
+<style>
+:root{--azul:#0a2338;--amarillo:#ffc907;--fondo:#f6f3ec}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.55 Barlow,Arial,sans-serif;background:var(--fondo);color:var(--azul)}
+img{display:block;max-width:100%}
+h1,h2,h3,.grande{font-family:"Barlow Condensed",Arial,sans-serif}
+h1{margin:0;font-size:clamp(40px,6vw,68px);line-height:1;font-style:italic}
+h1 span,.grande{color:var(--amarillo)}
+h2{font-style:italic;font-size:40px;margin:28px 0 14px;text-align:center}
+h3{font-size:30px;margin:0 0 10px}
+nav{background:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 6%}
+nav img{height:90px;width:auto}
+nav a{color:var(--azul);margin-right:14px}
+header{min-height:680px;display:flex;align-items:flex-end;background-size:cover;background-position:center 92%}
+header>div{width:100%;padding:40px 6%;background:rgba(10,35,56,.82);color:#fff}
+.boton{display:inline-block;min-height:44px;background:var(--amarillo);color:var(--azul)!important;padding:13px 28px;border-radius:30px;font-weight:700;text-decoration:none}
+main{padding:20px 6% 50px}
+.fila{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.chip{min-height:44px;padding:10px 20px;border-radius:30px;border:2px solid var(--azul);background:#fff;color:var(--azul);font:700 16px Barlow,Arial,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--amarillo)}
+.ruta{display:flex;flex-direction:column;gap:28px;padding-top:30px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tarjeta{background:#fff;border-radius:16px;padding:20px}
+.foto{width:100%;height:300px;object-fit:cover;border-radius:16px}
+.visor{width:100%;height:420px;object-fit:cover;border-radius:16px 16px 0 0}
+.mapa{background:#e4ede4;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.mapa iframe{width:100%;height:420px;border:0;border-radius:14px}
+.oscuro{background:var(--azul);color:#fff;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.grande{font-size:52px;font-weight:800;font-style:italic}
+.menos-mas{width:44px;height:44px;border-radius:22px;border:0;font-size:24px;cursor:pointer}
+details{background:#fff;border-radius:12px;padding:16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+footer{background:var(--azul);color:#fff;text-align:center;padding:32px 6%;font-size:14px}
+.flotante{position:fixed;right:18px;bottom:18px;background:#25d366;color:#06301a;font-weight:700;padding:14px 22px;border-radius:30px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:40px;text-align:center">Cargando…</p></div>
+<script>
+// Todo el contenido vive en contenido.json. No necesitas editar este archivo.
+const e = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img = v => e(String(v ?? '').replace(/^\//, ''));
+const enlace = v => /^https:\/\//.test(v || '') ? e(v) : '';
+const pesos = v => '$' + Number(v).toLocaleString('es-CO');
+const lista = v => Array.isArray(v) ? v : [];
+const tarjetas = (titulo, items) => lista(items).length ? `<h2>${titulo}</h2><div class="rejilla">${items.map(x => `<div class="tarjeta"><b>${e(x.titulo)}</b><br>${e(x.texto)}</div>`).join('')}</div>` : '';
+const g = encodeURIComponent;
+
+function mapa(m) {
+  if (!m || !m.origen || !m.destino) return '';
+  const completo = `https://maps.google.com/maps?saddr=${g(m.origen)}&daddr=${m.parada ? g(m.parada) + '+to:' : ''}${g(m.destino)}&output=embed&hl=es`;
+  const abrir = `https://www.google.com/maps/dir/?api=1&origin=${g(m.origen)}&destination=${g(m.destino)}${m.parada ? '&waypoints=' + g(m.parada) : ''}`;
+  const puntos = [{nombre:'Recorrido completo', texto:'Recorrido completo por carretera.', url:completo},
+    ...lista(m.puntos).map(p => ({...p, url:`https://maps.google.com/maps?q=${g(p.lugar)}&z=13&output=embed&hl=es`}))];
+  return `<div class="mapa"><h3>${e(m.titulo)}</h3><span>Toca cada punto para verlo en el mapa.</span>
+    <div class="fila">${puntos.map((p, i) => `<button class="chip punto" aria-pressed="${!i}" data-url="${e(p.url)}" data-texto="${e(p.texto)}">${e(p.nombre)}</button>`).join('')}</div>
+    <iframe title="${e(m.titulo)}" data-src="${e(completo)}" loading="lazy"></iframe>
+    <div class="tarjeta info">Recorrido completo por carretera.</div>
+    <a class="boton" href="${e(abrir)}" target="_blank" rel="noopener">Abrir en Google Maps</a></div>`;
+}
+
+function ruta(r, i, wa) {
+  const reservar = enlace(r.formulario) || `https://wa.me/${g(wa)}?text=${g('Hola, quiero reservar: ' + r.boton)}`;
+  const retos = lista(r.retos), planes = lista(r.planes), fotos = lista(r.fotos);
+  return `<section class="ruta" data-ruta="${i}" ${i ? 'hidden' : ''}>
+    <div><h3>${e(r.titulo)}</h3><p>${e(r.descripcion)}</p><p><b>${e(r.incluye)}</b></p></div>
+    ${fotos.length ? `<div class="rejilla">${fotos.map(f => `<img class="foto" src="${img(f)}" alt="${e(r.boton)}">`).join('')}</div>` : ''}
+    ${lista(r.pasos).length ? `<div class="rejilla">${r.pasos.map(x => `<div class="tarjeta"><b>${e(x.titulo)}</b><br>${e(x.texto)}</div>`).join('')}</div>` : ''}
+    ${retos.length ? `<div><p style="text-align:center"><b>Toca cada reto y descúbrelo</b></p>
+      <div class="fila">${retos.map((x, j) => `<button class="chip reto" aria-pressed="${!j}" data-foto="${img(x.foto)}" data-texto="${e(x.texto)}">${e(x.nombre)}</button>`).join('')}</div>
+      <div class="tarjeta" style="padding:0;margin-top:14px;text-align:center"><img class="visor" src="${img(retos[0].foto)}" alt="Actividad"><p class="detalle" style="padding:16px;margin:0">${e(retos[0].texto)}</p></div></div>` : ''}
+    ${mapa(r.mapa)}
+    ${planes.length ? `<div class="rejilla">${planes.map(x => `<div class="tarjeta"><img class="foto" style="height:220px" src="${img(x.foto)}" alt="${e(x.nombre)}">
+      <h3 style="margin-top:12px">${e(x.nombre)}</h3><div class="grande" style="color:var(--azul);font-size:34px">${x.precio ? pesos(x.precio) : ''}</div><p><b>${e(x.duracion)}</b><br>${e(x.texto)}<br><small>${e(x.incluye)}</small></p>
+      <a class="boton" href="https://wa.me/${g(wa)}?text=${g('Hola, quiero reservar: ' + x.nombre)}" target="_blank" rel="noopener">${e(r.boton_reserva)}</a></div>`).join('')}</div>` : ''}
+    <div class="oscuro">
+      ${r.calculadora && r.precio ? `<div class="calc" data-precio="${Number(r.precio)}" data-min="${Number(r.minimo) || 1}" data-max="${Number(r.maximo) || 50}" data-anticipo="${Number(r.anticipo) || 0}">
+        <b>Calcula tu plan</b><div style="display:flex;gap:14px;align-items:center"><button class="menos-mas" data-paso="-1" aria-label="Quitar una persona">−</button><b class="personas"></b><button class="menos-mas" data-paso="1" aria-label="Agregar una persona">+</button></div>
+        <div class="grande total"></div><div>${pesos(r.precio)} por persona</div><div class="reserva"></div></div>`
+        : r.precio ? `<div><div class="grande">${pesos(r.precio)}</div>por persona</div>` : ''}
+      <p style="max-width:460px">${e(r.nota)}</p>
+      <a class="boton" href="${reservar}" target="_blank" rel="noopener">${planes.length ? 'Preguntar por WhatsApp' : e(r.boton_reserva)}</a>
+    </div></section>`;
+}
+
+function activar() {
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const marcar = (grupo, b) => grupo.forEach(x => x.setAttribute('aria-pressed', x === b));
+  const verMapas = sec => $$('iframe[data-src]', sec).forEach(f => { f.src = f.dataset.src; f.removeAttribute('data-src'); });
+  $$('.pestana').forEach(t => t.onclick = () => { marcar($$('.pestana'), t); $$('.ruta').forEach(s => { s.hidden = s.dataset.ruta !== t.dataset.ir; if (!s.hidden) verMapas(s); }); });
+  const primera = document.querySelector('.ruta'); if (primera) verMapas(primera);
+  $$('.ruta').forEach(sec => {
+    $$('.reto', sec).forEach(b => b.onclick = () => { marcar($$('.reto', sec), b); sec.querySelector('.visor').src = b.dataset.foto; sec.querySelector('.detalle').textContent = b.dataset.texto; });
+    $$('.punto', sec).forEach(b => b.onclick = () => { marcar($$('.punto', sec), b); sec.querySelector('iframe').src = b.dataset.url; sec.querySelector('.info').textContent = b.dataset.texto; });
+    $$('.calc', sec).forEach(c => {
+      const d = c.dataset; let n = +d.min;
+      const pintar = () => { const total = n * d.precio; c.querySelector('.personas').textContent = n + ' personas'; c.querySelector('.total').textContent = pesos(total);
+        c.querySelector('.reserva').textContent = +d.anticipo ? `Reservas con ${pesos(total * d.anticipo / 100)} (${d.anticipo} %).` : ''; };
+      $$('.menos-mas', c).forEach(b => b.onclick = () => { n = Math.min(+d.max, Math.max(+d.min, n + +b.dataset.paso)); pintar(); });
+      pintar();
+    });
+  });
+}
+
+fetch('contenido.json', {cache:'no-store'}).then(r => r.json()).then(d => {
+  const m = d.marca, p = d.portada, pie = d.pie, rutas = lista(d.rutas).filter(r => r.visible);
+  const wa = `https://wa.me/${g(m.whatsapp)}`;
+  document.getElementById('app').innerHTML = `
+  <nav><img src="${img(m.logo)}" alt="Relevos Colombia"><div><a href="#rutas">Elige tu aventura</a><a href="#preguntas">Preguntas</a><a class="boton" href="${wa}">WhatsApp ${e(m.whatsapp_visible)}</a></div></nav>
+  <header style="background-image:url('${img(p.foto)}')"><div><h1>${e(p.titulo)} <span>${e(p.destacado)}</span></h1><p>${e(p.subtitulo)}</p><a class="boton" href="#rutas">${e(p.boton)}</a></div></header>
+  <main>
+    <h2 id="rutas">¿QUÉ AVENTURA QUIERES VIVIR?</h2>
+    <div class="fila">${rutas.map((r, i) => `<button class="chip pestana" aria-pressed="${!i}" data-ir="${i}">${e(r.boton)}</button>`).join('')}</div>
+    ${rutas.map((r, i) => ruta(r, i, m.whatsapp)).join('')}
+    ${tarjetas('¿POR QUÉ VIAJAR CON RELEVOS?', d.por_que)}
+    ${tarjetas('RESERVAR ES FÁCIL', d.como_reservar)}
+    ${tarjetas('QUÉ LLEVAR', d.que_llevar)}
+    <h2 id="preguntas">ANTES DE RESERVAR</h2>
+    ${lista(d.preguntas).map(x => `<details><summary>${e(x.titulo)}</summary>${e(x.texto)}</details>`).join('')}
+  </main>
+  <footer><div class="grande" style="color:#fff;font-size:30px">${e(pie.lema)}</div><p>${e(pie.razon)} · NIT ${e(pie.nit)} · RNT ${e(pie.rnt)}</p><p>${e(pie.aviso_menores)}</p><p>${e(pie.aviso_datos)}</p></footer>
+  <a class="flotante" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`;
+  activar();
+}).catch(err => { document.getElementById('app').innerHTML = '<p style="padding:40px;text-align:center">No se pudo cargar el contenido. La página funciona una vez publicada, no al abrir el archivo directamente.</p>'; console.error(err); });
+</script>
+</body>
+</html>
