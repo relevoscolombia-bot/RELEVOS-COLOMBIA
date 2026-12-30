@@ -9,7 +9,7 @@
     "destacado": "DESDE EL RÍO",
     "subtitulo": "Rafting, pasadías y cañones en Santander, con transporte de ida y regreso en todas las rutas.",
     "boton": "Quiero mi cupo",
-    "foto": "/fotos/canon.jpg"
+    "foto": "/fotos/Zipline entre bosques y cascadas.png"
   },
   "rutas": [
     {
@@ -46,12 +46,9 @@
           "texto": "Toda la experiencia toma de 3 a 4 horas."
         }
       ],
-      "retos": [],
-      "planes": [],
       "mapa": {
         "titulo": "Tu recorrido: Bucaramanga, Pescadero, Jordán",
         "origen": "Papi Quiero Piña, Bucaramanga",
-        "parada": "",
         "destino": "Pescadero, Santander, Colombia",
         "puntos": [
           {
@@ -89,7 +86,6 @@
         "/fotos/escalera.jpg",
         "/fotos/cascada.jpg"
       ],
-      "pasos": [],
       "retos": [
         {
           "nombre": "Caminata ecológica",
@@ -122,11 +118,9 @@
           "foto": "/fotos/muro.jpg"
         }
       ],
-      "planes": [],
       "mapa": {
         "titulo": "Tu recorrido hasta San Gil",
         "origen": "Papi Quiero Piña, Floridablanca",
-        "parada": "",
         "destino": "San Gil, Santander, Colombia",
         "puntos": [
           {
@@ -141,8 +135,7 @@
           }
         ]
       },
-      "boton_reserva": "Apartar mi lugar",
-      "formulario": ""
+      "boton_reserva": "Apartar mi lugar"
     },
     {
       "visible": true,
@@ -156,8 +149,6 @@
       "fotos": [
         "/fotos/ag-pueblo.jpg"
       ],
-      "pasos": [],
-      "retos": [],
       "planes": [
         {
           "nombre": "Cañón Alférez Real",
@@ -223,47 +214,34 @@
           }
         ]
       },
-      "boton_reserva": "Reservar por WhatsApp",
-      "formulario": ""
+      "boton_reserva": "Reservar por WhatsApp"
     },
     {
       "visible": false,
       "boton": "Reserva Natural La Victoria",
       "titulo": "Reserva Natural La Victoria",
       "descripcion": "Caminata ecológica guiada. Consulta fechas y valor.",
-      "incluye": "",
-      "nota": "",
       "precio": 0,
       "calculadora": false,
-      "fotos": [],
-      "boton_reserva": "Consultar disponibilidad",
-      "formulario": ""
+      "boton_reserva": "Consultar disponibilidad"
     },
     {
       "visible": false,
       "boton": "Laguna Encantada",
       "titulo": "Laguna Encantada",
       "descripcion": "Caminata ecológica guiada. Consulta fechas y valor.",
-      "incluye": "",
-      "nota": "",
       "precio": 0,
       "calculadora": false,
-      "fotos": [],
-      "boton_reserva": "Consultar disponibilidad",
-      "formulario": ""
+      "boton_reserva": "Consultar disponibilidad"
     },
     {
       "visible": false,
       "boton": "Cascada El Ensueño",
       "titulo": "Cascada El Ensueño",
       "descripcion": "Caminata ecológica guiada. Consulta fechas y valor.",
-      "incluye": "",
-      "nota": "",
       "precio": 0,
       "calculadora": false,
-      "fotos": [],
-      "boton_reserva": "Consultar disponibilidad",
-      "formulario": ""
+      "boton_reserva": "Consultar disponibilidad"
     }
   ],
   "por_que": [
